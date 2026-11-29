@@ -34,8 +34,9 @@ scripts/
 
 | パス | フォルダ | 内容 |
 | --- | --- | --- |
-| `/guide/` など | `docs/guide`・`docs/diagrams`・`docs/sysml` | 安定版（いまは 0.1） |
-| `/next/guide/` など | `docs/next/` の下の同じ 3 つ | プレビュー版（いまは開発中の 0.2） |
+| `/guide/` など | `docs/guide`・`docs/diagrams`・`docs/sysml` | 安定版（いまは 0.2） |
+| `/next/guide/` など | `docs/next/` の下の同じ 3 つ | プレビュー版（いまは開発中の 0.3） |
+| `/0.1/guide/` など | `docs/0.1/` の下の同じ 3 つ | 以前の版（0.1）。ページの上に、安定版へ案内する帯が出る |
 
 スクリーンショットも版ごとに持ちます（安定版は `docs/public/images/`、プレビュー版は `docs/public/images/next/`）。
 
