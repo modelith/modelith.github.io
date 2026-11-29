@@ -91,7 +91,7 @@ const aboutSidebar = {
     { text: "リリースノート", link: "/releases/", collapsed: true, items: RELEASES.map((v) => ({ text: v, link: `/releases/v${v}` })) },
     { text: "ロードマップ", link: "/roadmap" },
     { text: "ライセンスと商標", link: "/license" },
-    { text: "利用状況の送信とプライバシー", link: "/privacy" },
+    { text: "プライバシー", link: "/privacy" },
     { text: "支援する", link: "/sponsor" },
   ],
 };
