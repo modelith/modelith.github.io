@@ -33,17 +33,18 @@ function slugify(s: string): string {
 }
 
 // リリースノートは新しい順に並べる
-const RELEASES = ["0.2.1", "0.2.0", "0.2.0-rc.2", "0.2.0-rc.1", "0.1.0", "0.2.0-beta.5", "0.2.0-beta.4", "0.2.0-beta.3", "0.2.0-beta.2", "0.2.0-beta.1", "0.2.0-alpha.4", "0.2.0-alpha.3", "0.2.0-alpha.2", "0.1.0-rc.4", "0.1.0-rc.3", "0.1.0-rc.2", "0.1.0-rc.1", "0.1.0-beta.6", "0.1.0-beta.5", "0.1.0-beta.4", "0.1.0-beta.3", "0.1.0-beta.2", "0.1.0-beta.1", "0.1.0-alpha.10", "0.1.0-alpha.9", "0.1.0-alpha.8", "0.1.0-alpha.7", "0.1.0-alpha.6", "0.1.0-alpha.5", "0.1.0-alpha.4", "0.1.0-alpha.2"];
+const RELEASES = ["0.3.0-beta.1", "0.3.0-alpha.3", "0.3.0-alpha.2", "0.3.0-alpha.1", "0.2.1", "0.2.0", "0.2.0-rc.2", "0.2.0-rc.1", "0.1.0", "0.2.0-beta.5", "0.2.0-beta.4", "0.2.0-beta.3", "0.2.0-beta.2", "0.2.0-beta.1", "0.2.0-alpha.4", "0.2.0-alpha.3", "0.2.0-alpha.2", "0.1.0-rc.4", "0.1.0-rc.3", "0.1.0-rc.2", "0.1.0-rc.1", "0.1.0-beta.6", "0.1.0-beta.5", "0.1.0-beta.4", "0.1.0-beta.3", "0.1.0-beta.2", "0.1.0-beta.1", "0.1.0-alpha.10", "0.1.0-alpha.9", "0.1.0-alpha.8", "0.1.0-alpha.7", "0.1.0-alpha.6", "0.1.0-alpha.5", "0.1.0-alpha.4", "0.1.0-alpha.2"];
 
 /**
  * 版ごとに持つページ（ガイド・図・SysML v2）のサイドバー。安定版は /、プレビュー版は /next/ の下に同じ並びで置く。
  *
  * @param p 版のパスの前置き（安定版は ""、プレビュー版は "/next"）
+ * @param withAi 「AI と使う（MCP）」のページを載せるか（0.3 から。安定版が 0.3 になったら、安定版でも true にする）
  * @returns サイドバーの節
  * @example
- * versionedSidebar("/next")[0].items[0].link // → "/next/guide/what-is-modelith"
+ * versionedSidebar("/next", true)[0].items[0].link // → "/next/guide/what-is-modelith"
  */
-function versionedSidebar(p: string) {
+function versionedSidebar(p: string, withAi = false) {
   return [
     {
       text: "ガイド",
@@ -54,6 +55,7 @@ function versionedSidebar(p: string) {
         { text: "画面の見方", link: `${p}/guide/screen` },
         { text: "ファイルとフォルダ", link: `${p}/guide/files` },
         { text: "チェックルールとプラグイン", link: `${p}/guide/plugins` },
+        ...(withAi ? [{ text: "AI と使う（MCP）", link: `${p}/guide/ai` }] : []),
         { text: "よくある質問・困ったとき", link: `${p}/guide/faq` },
       ],
     },
@@ -126,7 +128,7 @@ export default defineConfig({
       { component: "NavCta" },
     ],
     sidebar: {
-      "/next/": [...versionedSidebar("/next"), aboutSidebar],
+      "/next/": [...versionedSidebar("/next", true), aboutSidebar],
       "/0.1/": [...versionedSidebar("/0.1"), aboutSidebar],
       "/": [...versionedSidebar(""), aboutSidebar],
     },

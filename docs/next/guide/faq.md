@@ -71,7 +71,7 @@
 
 ## 不具合の報告・要望
 
-[GitHub Issues](https://github.com/modelith/modelith/issues/new/choose) にお寄せください。画面の「ヘルプ → 不具合・要望を送る（GitHub）」からも開けます。
+[GitHub Issues](https://github.com/modelith/modelith/issues/new/choose) にお寄せください。画面の「ヘルプ → 不具合を報告（GitHub）」で、バージョンとブラウザと OS を書き込んだ報告の下書きを開けます（アプリからは何も送らず、下書きを読んでから GitHub で送ります）。要望は「ヘルプ → 要望を送る（GitHub）」から送れます。
 報告には、次の内容を添えていただけると助かります。
 
 - 使っている Modelith のバージョン（「ヘルプ」の下のほうに出ます。例：`0.2.0-rc.2`）
