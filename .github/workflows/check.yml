@@ -39,7 +39,6 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm audit signatures
-      # VitePress 1.6.4 が使う Vite 5・esbuild に、開発用サーバ（docs:dev）だけに効く既知の high / moderate があり、
-      # 1.x には修正版が無い。公開するのはビルドした静的ファイルだけなので、ここでは critical だけで止める。
-      # VitePress 2 に移ったら --audit-level を moderate に上げる。
+      # VitePress 1.6.4 が指定する Vite 5 には開発用サーバの脆弱性の修正版が無いので、package.json の overrides で Vite 6 にしている。
+      # VitePress 2 に移ったら overrides を外し、--audit-level を moderate に上げる。
       - run: npm audit --audit-level=critical
