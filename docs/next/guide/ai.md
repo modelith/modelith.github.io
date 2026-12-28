@@ -33,16 +33,26 @@ AI とつなぐ口は、[MCP](https://modelcontextprotocol.io/)（AI のアプ�
 
 ## AI のアプリに登録する
 
-`<フォルダ>` は、モデルを置いたフォルダの絶対パスにします（例：`/Users/you/models/kettle`）。
+AI との連携は、Modelith の画面ではなく、AI のアプリの側から使います。はじめに 1 回だけ、ターミナルで下のコマンドを実行して登録します。
+
+`<フォルダ>` は、モデルを置いたフォルダの場所（絶対パス）に置き換えます（例：`/Users/you/models/kettle`）。
+
+- Mac：Finder でフォルダを選び、option＋command＋C でコピーできます
+- Windows：エクスプローラーでフォルダを右クリックし、「パスのコピー」でコピーできます
+
+ブラウザの下書きにだけあるモデルは、AI から読めません。先に [ファイルとして保存](/next/guide/files) してください。
 
 ### Claude Code
 
 ```bash
-claude mcp add modelith -- npx -y modelith-cli@next mcp <フォルダ>
+claude mcp add --scope user modelith -- npx -y modelith-cli@next mcp <フォルダ>
 ```
 
-登録したら、Claude Code の中で `/mcp` と打つと、`modelith` がつながっているかを確かめられます。
-チームで同じ設定を使うときは `--scope project` を付けると、プロジェクトの `.mcp.json` に書かれます。
+フォルダの名前に空白があるときは、場所を `"` で囲みます。
+`--scope user` を付けると、どのフォルダで Claude Code を開いても使えます。付けないと、登録したときのフォルダで開いたときにしか使えません。
+
+登録したら、Claude Code を開き直します。Claude Code の中で `/mcp` と打つと、`modelith` がつながっているかを確かめられます。
+チームで同じ設定を使うときは、`--scope user` の代わりに `--scope project` を付けると、プロジェクトの `.mcp.json` に書かれます。
 
 ### Codex
 
@@ -75,7 +85,7 @@ args = ["-y", "modelith-cli@next", "mcp", "<フォルダ>"]
 続けて多くの書き換えを任せたいときは、サーバに `--write-directly` を付けて登録します。案を挟まずに 1 回で書く道具が増えます。
 
 ```bash
-claude mcp add modelith -- npx -y modelith-cli@next mcp <フォルダ> --write-directly
+claude mcp add --scope user modelith -- npx -y modelith-cli@next mcp <フォルダ> --write-directly
 ```
 
 この設定は、サーバを登録する人だけが選べます。フォルダの中のファイルからは選べません。
