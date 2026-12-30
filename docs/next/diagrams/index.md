@@ -52,15 +52,15 @@ Modelith は、同じモデルを目的に合わせた図で表示します。
 
 | タブの名前 | 図 |
 | --- | --- |
-| `ibd Vacuum` | 部品定義 Vacuum の内部ブロック図 |
-| `sd StartFromApp` | シナリオ StartFromApp のシーケンス図 |
-| `act CleanRoom` | アクション定義 CleanRoom のアクティビティ図 |
-| `stm VacuumStates` | 状態定義 VacuumStates の状態遷移図 |
-| `トレーサビリティ：システム要求` | フェーズを「システム要求」に絞り込んだトレーサビリティ |
+| 内部ブロック図：Vacuum | 部品定義 Vacuum の内部ブロック図 |
+| シーケンス図：StartFromApp | シナリオ StartFromApp のシーケンス図 |
+| アクティビティ図：CleanRoom | アクション定義 CleanRoom のアクティビティ図 |
+| 状態遷移図：VacuumStates | 状態定義 VacuumStates の状態遷移図 |
+| トレーサビリティ：システム要求 | フェーズを「システム要求」に絞り込んだトレーサビリティ |
 
 開いているタブと表示位置は、このブラウザに記憶されます。
 
 ## 図に共通の操作
 
-- 要素を選ぶ・動かす・関係を足す・消す、右クリックのメニュー、整列、線の形、全体図、SVG 画像・draw.io のファイルへのエクスポートは、[図の操作とエクスポート](/next/diagrams/editing) にまとめています。図に道具の無いものの一覧も、同じページにあります。
+- 要素を選ぶ・動かす・関係を足す・消す、右クリックのメニュー、整列、線の形、ミニマップ、SVG 画像・draw.io のファイルへのエクスポートは、[図の操作とエクスポート](/next/diagrams/editing) にまとめています。図に道具の無いものの一覧も、同じページにあります。
 - このマニュアルの図の例は、ロボット掃除機（<a href="/examples/robot-vacuum.sysml" download>robot-vacuum.sysml</a>）とコーヒーメーカー（<a href="/examples/coffee-machine.sysml" download>coffee-machine.sysml</a>）のモデルです。ダウンロードして、Modelith で開いて試せます。
