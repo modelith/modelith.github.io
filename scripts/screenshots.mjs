@@ -13,7 +13,7 @@
 //   MODELITH_URL  アプリの URL（既定 http://localhost:4190/）
 //   MODELITH_WEB  Playwright を借りる modelith の web フォルダ（既定 ../modelith/web）
 //   ONLY          撮る画像の名前を正規表現で絞り込む（例 ONLY=diagram-）
-//   PARTS         撮る場面をカンマ区切りで絞り込む（desktop,dark,coffee,tutorial,text,phone）
+//   PARTS         撮る場面をカンマ区切りで絞り込む（desktop,dark,coffee,tutorial,guide,text,phone）
 //   CHROMIUM_PATH 使う Chromium の実行ファイル（Playwright が入れたブラウザの版が合わないとき。例 /opt/pw-browsers/chromium）
 //   CHANNEL       マニュアルの版。stable（既定）は docs/public/images/、next（プレビュー版）は docs/public/images/next/ に置く
 //
@@ -50,6 +50,7 @@ const PHONE = { width: 390, height: 844 };
 /**
  * ブラウザの中で動く準備。フォルダのピッカーを、OPFS の決まったフォルダを返すものに置き換え、
  * 開くタブを「すべて」の 1 つにしておく（アプリのサンプルのタブを引き継がない）。
+ * 初めて開いたときの知らせ（利用状況の送信）は見せたことにし、撮影中は何も送らない。初めての方への案内も閉じておく。
  *
  * @param folder ピッカーが返す OPFS のフォルダ名
  */
@@ -58,6 +59,9 @@ function prepare(folder) {
   window.showDirectoryPicker = async () => dir();
   if (!sessionStorage.getItem("prepared")) {
     localStorage.setItem("modelith-tabs-v1", JSON.stringify({ tabs: [{ id: 1, view: "all", ctx: null, phase: "" }], active: 1 }));
+    localStorage.setItem("modelith-usage-notice", "1");
+    localStorage.setItem("modelith-usage-level", "off");
+    localStorage.setItem("modelith-guide", "closed");
     sessionStorage.setItem("prepared", "1");
   }
 }
@@ -150,7 +154,7 @@ async function toggleTree(page) {
   await settle(page, 300);
 }
 
-/** 全体図（ミニマップ）を閉じる。 */
+/** ミニマップを閉じる。 */
 async function hideMinimap(page) {
   if (await page.locator("#mini").isVisible()) await page.locator("#miniHide").click();
 }
@@ -460,7 +464,7 @@ async function gapShots(page) {
   await settle(page, 300);
 }
 
-/** 「すべて」の図を開き、ほかのタブと全体図を閉じる。 */
+/** 「すべて」の図を開き、ほかのタブとミニマップを閉じる。 */
 async function showAll(page) {
   await showView(page, "all");
   await hideMinimap(page);
@@ -591,6 +595,19 @@ async function textShots(browser) {
   await page.context().close();
 }
 
+/**
+ * 初めての方への案内（0.3 から）。「ヘルプ → 操作の案内」で出し、案内のカードだけを撮る（アプリのサンプルは写さない）。
+ */
+async function guideShots(browser) {
+  const page = await openApp(browser);
+  await page.locator("#helpMenu summary").click();
+  await page.locator("#btnGuide").click();
+  await page.locator("#guide").waitFor();
+  await settle(page);
+  await shot(page, "first-guide", { element: "#guide" });
+  await page.context().close();
+}
+
 /** スマホの画面（幅 390px）。 */
 async function phoneShots(browser) {
   const page = await openApp(browser, { viewport: PHONE, scale: 2 });
@@ -631,6 +648,7 @@ try {
   if (want("dark")) await desktopShots(browser, "dark");
   if (want("coffee")) await coffeeShots(browser);
   if (want("tutorial")) await tutorialShots(browser);
+  if (CHANNEL === "next" && want("guide")) await guideShots(browser);
   if (want("text")) await textShots(browser);
   if (want("phone")) await phoneShots(browser);
 } finally {
