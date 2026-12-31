@@ -1,17 +1,20 @@
 <script setup lang="ts">
 // ナビゲーションの右の「ブラウザで試す」ボタン。プレビュー版（/next/）のページではプレビュー版のアプリを開く。
 import { computed } from "vue";
-import { useRoute } from "vitepress";
+import { useLocale } from "./locale";
 
 defineProps<{ screenMenu?: boolean }>();
 
-const route = useRoute();
+const { isEn, path } = useLocale();
 /** プレビュー版のページか。 */
-const isNext = computed(() => route.path.startsWith("/next/"));
+const isNext = computed(() => path.value.startsWith("/next/"));
 /** 開くアプリの URL。 */
 const href = computed(() => (isNext.value ? "https://modelith.github.io/modelith/preview/" : "https://modelith.github.io/modelith/"));
 /** ボタンの文字。 */
-const label = computed(() => (isNext.value ? "プレビュー版を試す" : "ブラウザで試す"));
+const label = computed(() => {
+  if (isEn.value) return isNext.value ? "Try the preview" : "Try it now";
+  return isNext.value ? "プレビュー版を試す" : "ブラウザで試す";
+});
 </script>
 
 <template>

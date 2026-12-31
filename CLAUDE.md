@@ -1,6 +1,6 @@
 # modelith.github.io — エージェント向け作業ガイド
 
-[Modelith](https://github.com/modelith/modelith) の利用者向けマニュアル（日本語、VitePress）。<https://modelith.github.io/> に公開する。ライセンスは MIT。
+[Modelith](https://github.com/modelith/modelith) の利用者向けマニュアル（日本語・英語、VitePress）。<https://modelith.github.io/> に公開する。ライセンスは MIT。
 
 ## 書き方
 
@@ -14,6 +14,11 @@
   - リリースノート・ロードマップ・ライセンス・例のモデルは版に関係なく 1 つだけ。
   - 両方の版に当てはまる直し（誤字など）は、両方のフォルダを直す。
   - 次の正式版を出したら、`node scripts/copy-version.mjs . <今の安定版の版>`（例：`0.1`）で今の安定版を残し、`node scripts/copy-version.mjs next .` でプレビュー版を安定版に上げる。設定（`docs/.vitepress/config.mts` の `STABLE`・`NEXT`・サイドバー・版の選択）も合わせる。
+- 日本語版は `docs/`（パス `/`）、英語版は `docs/en/`（パス `/en/`）。同じフォルダの形で持ち、**ページを直すときは両方の言語を同じ PR で直す**。
+  - アプリの画面はまだ日本語だけなので、英語版でも画面の名前は表示どおりの日本語で書き、英語の意味を添える（例：「ファイル」(File)）。スクリーンショットは日本語版と同じものを使う。
+  - 英語版の中のリンクは `/en/…` で書く。例のモデルは `docs/public/examples/en/`。トップページの文章は `docs/.vitepress/theme/home-text.ts`。
+  - `copy-version.mjs` は両方の言語のページを写す。以前の版の英語版を残したら、サイドバー（`/en/<版>/`）も足す。
+  - `import-release-notes.mjs` は、ノートの英語の部分を英語版に、日本語の部分を日本語版に写す。英語の部分がある版は `RELEASES_EN` にも足す。
 - 開発者向けの資料（ADR・要求仕様・対応表・貢献の手順）は写さず、modelith の GitHub へリンクする。
 - 例のモデルは自分で作る（`docs/public/examples/`）。
 
