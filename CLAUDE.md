@@ -14,7 +14,8 @@
   - リリースノート・ロードマップ・ライセンス・例のモデルは版に関係なく 1 つだけ。
   - 両方の版に当てはまる直し（誤字など）は、両方のフォルダを直す。
   - 次の正式版を出したら、`node scripts/copy-version.mjs . <今の安定版の版>`（例：`0.1`）で今の安定版を残し、`node scripts/copy-version.mjs next .` でプレビュー版を安定版に上げる。設定（`docs/.vitepress/config.mts` の `STABLE`・`NEXT`・サイドバー・版の選択）も合わせる。
-- 日本語版は `docs/`（パス `/`）、英語版は `docs/en/`（パス `/en/`）。同じフォルダの形で持ち、**ページを直すときは両方の言語を同じ PR で直す**。
+- 日本語版は `docs/`（パス `/`）、英語版は `docs/en/`（パス `/en/`）。同じフォルダの形で持ち、**ページを直すときは両方の言語を同じ PR で直す**。片方だけだと CI の `npm run translations:check` が失敗する。
+  - 両方を直したら、日本語と英語を並べて読み、意味・数・画面の名前・抜けを確かめてから `npm run translations:record` で記録する。読まずに記録しない。片方だけでよい直し（誤字など）は、ページの名前を付けて記録する。
   - アプリの画面はまだ日本語だけなので、英語版でも画面の名前は表示どおりの日本語で書き、英語の意味を添える（例：「ファイル」(File)）。スクリーンショットは日本語版と同じものを使う。
   - 英語版の中のリンクは `/en/…` で書く。例のモデルは `docs/public/examples/en/`。トップページの文章は `docs/.vitepress/theme/home-text.ts`。
   - `copy-version.mjs` は両方の言語のページを写す。以前の版の英語版を残したら、サイドバー（`/en/<版>/`）も足す。
@@ -30,14 +31,16 @@
 ## 完了の定義
 
 1. `npm run docs:build` が通る（リンク切れがあると失敗する。`ignoreDeadLinks` は使わない）
-2. トピックブランチ（`docs/…`・`ci/…`・`chore/…` など）でコミットし、`main` へのプルリクエストにする。`main` へ直接 push しない
-3. コミットとプルリクエストのタイトルは Conventional Commits（例：`docs(manual): add the state machine page`）
+2. `npm test` と `npm run translations:check` が通る
+3. トピックブランチ（`docs/…`・`ci/…`・`chore/…` など）でコミットし、`main` へのプルリクエストにする。`main` へ直接 push しない
+4. コミットとプルリクエストのタイトルは Conventional Commits（例：`docs(manual): add the state machine page`）
 
 ## コマンド
 
 | 目的 | コマンド |
 | --- | --- |
 | ビルド（完了前に必須） | `npm run docs:build` |
+| 日本語版と英語版の更新漏れを確かめる（完了前に必須） | `npm run translations:check`（直して読み比べたら `npm run translations:record`） |
 | 手元で見る | `npm run docs:dev` |
 | スクリーンショットを撮り直す | `npm run screenshots`（手順は README） |
 | リリースノートを写す | `node scripts/import-release-notes.mjs ../modelith/docs/releases` |

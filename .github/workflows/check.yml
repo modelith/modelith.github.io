@@ -23,6 +23,9 @@ jobs:
           check-latest: true  # 毎回その時点の最新の 26.x を使う（セキュリティリリースをすぐ取り込む）
           cache: npm
       - run: npm ci --ignore-scripts
+      - run: npm test
+      # 日本語版と英語版の片方だけを直していないか、形がそろっているかを確かめる
+      - run: npm run translations:check
       - run: npm run docs:build
 
   # 依存の既知の脆弱性と、配布物の署名・来歴（provenance）を確かめる

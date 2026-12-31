@@ -26,6 +26,7 @@ docs/
 scripts/
   screenshots.mjs           スクリーンショットを撮り直す
   import-release-notes.mjs  リリースノートを写す
+  check-translations.mjs    日本語版と英語版の更新漏れを見つける（記録は translations.json）
   copy-version.mjs          版のページ（guide・diagrams・sysml）を、日本語版・英語版とも別の版のフォルダへ写す
 ```
 
@@ -36,6 +37,20 @@ scripts/
 - 英語版は、安定版・プレビュー版の両方にあります。以前の版（0.1）のマニュアルと、0.3.0-rc.1 までのリリースノートは日本語だけです。
   英語の無いページからは、英語の安定版の同じページか、リリースノートの一覧へ移ります（`docs/.vitepress/theme/langs.ts`）。
 - アプリの画面はまだ日本語だけなので、英語版でも日本語の画面のスクリーンショットを使い、画面の名前は「ファイル」(File) のように、表示どおりの日本語に英語の意味を添えます。
+
+### 更新漏れの検査
+
+片方の言語だけを直すと、プルリクエストの `check` が失敗します。手元では次のコマンドで確かめます。
+
+```bash
+npm run translations:check                       # 更新漏れと、見出し・リンク・画像・版の番号などの違いを出す
+npm run translations:record                      # 両方の言語を直して読み比べたあとに、記録を新しくする
+npm run translations:record -- guide/files.md    # 片方だけの直し（誤字など）で、もう一方に直しが要らないとき
+```
+
+記録（`scripts/translations.json`）は、訳をそろえた時点の両方のページのハッシュです。ページと一緒にコミットします。
+意味が合っているかは機械では分からないので、記録する前に、日本語と英語を並べて読んで確かめます。
+`copy-version.mjs` で版を写すと、記録も写ります。リリースノートを写したあとは、一覧も直してから記録します。
 
 ## マニュアルの版
 

@@ -20,6 +20,7 @@
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { changeOf, collect, hashOf, readRecord, writeRecord } from "./check-translations.mjs";
 
 /** 版ごとに持つ節（docs の下のフォルダ）。 */
 export const SECTIONS = ["guide", "diagrams", "sysml"];
@@ -130,13 +131,37 @@ export function copyVersion(docs, from, to) {
   copyImages(join(docs, "public/images"), from, to);
 }
 
+/**
+ * 訳がそろっているという記録（translations.json）を、写す先の版のページへ引き継ぐ。
+ * 写す元で訳がそろっていなかったページは引き継がないので、写したあとの検査で見つかる。
+ *
+ * @param before 写す前の組（名前から { ja, en } の文章への Map。check-translations.mjs の collect の pairs）
+ * @param after 写したあとの組
+ * @param record 写す前の記録
+ * @param from 写す元の版
+ * @param to 写す先の版
+ * @returns 新しい記録
+ */
+export function carryRecord(before, after, record, from, to) {
+  const inTarget = (name) => SECTIONS.some((s) => name.startsWith(`${prefixOf(to)}${s}/`));
+  const out = Object.fromEntries(Object.entries(record).filter(([name]) => !inTarget(name)));
+  for (const [name, pair] of after) {
+    if (!inTarget(name)) continue;
+    const src = prefixOf(from) + name.slice(prefixOf(to).length);
+    if (before.has(src) && changeOf(before.get(src), record[src]) === "same") out[name] = { ja: hashOf(pair.ja), en: hashOf(pair.en) };
+  }
+  return out;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [from, to] = process.argv.slice(2);
   if (!from || !to || from === to) {
     console.error("使い方: node scripts/copy-version.mjs <写す元> <写す先>（安定版は \".\"）");
     process.exit(1);
   }
-  const docs = resolve(dirname(fileURLToPath(import.meta.url)), "../docs");
-  copyVersion(docs, from, to);
+  const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  const before = collect(root).pairs;
+  copyVersion(join(root, "docs"), from, to);
+  writeRecord(root, carryRecord(before, collect(root).pairs, readRecord(root), from, to));
   console.log(`${from} の ${SECTIONS.join("・")} と画像を ${to} へ写しました`);
 }
