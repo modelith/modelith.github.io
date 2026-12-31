@@ -27,7 +27,7 @@ A few things have no tool in the diagram, such as constraint expressions and wha
 
 - **Diagrams for each purpose** — There are eight built-in diagrams (traceability, block definition, control loop, internal block, behavior, sequence, activity, and all) plus the state machine diagram. You can also save a named diagram with just the elements you want to see. → [Kinds of diagrams and how to open them](/en/diagrams/)
 - **Notice gaps in your requirements** — Follow the links from stakeholder needs to architecture and verification. Modelith tells you where a derivation, a satisfying element or a verification is missing. → [Traceability and phases](/en/diagrams/traceability)
-- **Read SysML v2 without knowing the syntax** — Hover over a word in the text (a keyword such as `part def` or `satisfy`, or the name of a kind of diagram) to see what it means.
+- **Read SysML v2 without knowing the syntax** — Hover over a word in the text (a keyword such as `part def` or `satisfy`, or the name of a kind of diagram) to see what it means. The words on screen are also chosen for people who do not know SysML v2 syntax.
 - **Open your own folders** — Open a folder as you would in VS Code, then edit and save the files in it. → [Files and folders](/en/guide/files)
 - **Check your team's rules** — Check-rule plugins tell you whether a model follows the rules of your team. → [Check rules and plugins](/en/guide/plugins)
 - **Take diagrams elsewhere** — Export the diagram you are looking at as an image (SVG, PNG or JPEG) or a draw.io file. → [Exporting](/en/diagrams/editing#exporting)
@@ -60,6 +60,7 @@ Modelith cannot start in old browsers without WebAssembly. If you see 「Modelit
 
 The current stable version is **0.2.1**. The next version, 0.3.0, can be tried as a preview.
 This manual describes **0.2**. How Modelith works and the file format may change without notice.
+The manual for 0.1.0 is still available in Japanese: [0.1 manual](/0.1/guide/what-is-modelith).
 
 - Try new features early in the **preview** at [https://modelith.github.io/modelith/preview/](https://modelith.github.io/modelith/preview/). → [Preview version](#preview-version)
 - 「ヘルプ」 (Help) in the menu bar at the top left shows the version you are running, its source code, licenses and test results.

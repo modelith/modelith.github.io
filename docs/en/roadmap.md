@@ -62,7 +62,7 @@ From 0.4.0, we will work toward building models together with AI and with other 
 
 | Version | What you will be able to do |
 | --- | --- |
-| 0.4.0 | See edits by AI appear right away on the open screen, know who (or which AI) changed what, and undo them with the app's undo. KerML syntax. The screen in English, too. Tables and matrices, and differences between models |
+| 0.4.0 | See edits by AI appear right away on the open screen, know who (or which AI) changed what, and undo them with the app's undo. KerML syntax. The screen in English, too (this manual already is). Tables and matrices, and differences between models |
 | 0.5.0 | Keep projects on a server you run, and open and save them from any computer. Calculating expressions and units, and completion while typing text |
 | 0.6.0 | Invite others to a project, with changes reaching them right away (read-only sharing). Use case diagrams, and easier ways to add relationships in diagrams |
 | 0.7.0 | Two or more people editing the same file at the same time. Constraint diagrams, and calculation with given values |

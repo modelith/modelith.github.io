@@ -63,11 +63,13 @@ Think of it as an editor that reads and writes the main parts of the textual not
 
 | Feature | Planned |
 | --- | --- |
-| Filtered imports (`import P::*[@F]`), and aliases (`alias`) in other files | 0.3.0 or later |
+| Filtered imports (`import P::*[@F]`) | 0.3.0 |
+| Aliases (`alias`) in other files | Undecided |
 | Calculating expressions and units; comparing metadata values in a view's `filter` (such as `level > 1`) | 0.5.0 |
 | KerML syntax | 0.4.0 |
 | Bundling the standard library | 0.5.0 |
-| Diagrams as text or tables (`asTextualNotation`, `asElementTable`) | 0.4.0 (tables), undecided (text) |
+| Diagrams as tables (`asElementTable`) | 0.4.0 |
+| Diagrams as text (`asTextualNotation`) | Undecided |
 | The model interchange format (`.kpar`) | Undecided |
 
 Plans may be reordered based on what users tell us. If you need some syntax, please let us know on [GitHub Issues](https://github.com/modelith/modelith/issues/new/choose).

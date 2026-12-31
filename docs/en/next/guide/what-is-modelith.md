@@ -27,7 +27,7 @@ A few things have no tool in the diagram, such as constraint expressions and wha
 
 - **Diagrams for each purpose** — There are eight built-in diagrams (traceability, block definition, control loop, internal block, behavior, sequence, activity, and all) plus the state machine diagram. You can also save a named diagram with just the elements you want to see. → [Kinds of diagrams and how to open them](/en/next/diagrams/)
 - **Notice gaps in your requirements** — Follow the links from stakeholder needs to architecture and verification. Modelith tells you where a derivation, a satisfying element or a verification is missing. → [Traceability and phases](/en/next/diagrams/traceability)
-- **Read SysML v2 without knowing the syntax** — Hover over a word in the text (a keyword such as `part def` or `satisfy`, or the name of a kind of diagram) to see what it means.
+- **Read SysML v2 without knowing the syntax** — Hover over a word in the text (a keyword such as `part def` or `satisfy`, or the name of a kind of diagram) to see what it means. The words on screen are also chosen for people who do not know SysML v2 syntax.
 - **Open your own folders** — Open a folder as you would in VS Code, then edit and save the files in it. → [Files and folders](/en/next/guide/files)
 - **Check your team's rules** — Check-rule plugins tell you whether a model follows the rules of your team. → [Check rules and plugins](/en/next/guide/plugins)
 - **Take diagrams elsewhere** — Export the diagram you are looking at as an image (SVG, PNG or JPEG) or a draw.io file. → [Exporting](/en/next/diagrams/editing#exporting)

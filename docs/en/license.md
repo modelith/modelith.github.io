@@ -30,7 +30,7 @@ The text, images and example models on this site are released under the [MIT Lic
 
 ## Trademarks
 
-SysML® and OMG® are registered trademarks of Object Management Group, Inc., and KerML™ is a trademark of the same company. Modelith is not affiliated with OMG and is not certified or endorsed by it.
+SysML® and OMG® are registered trademarks of Object Management Group, Inc., and KerML™ is a trademark of the same organization. Modelith is not affiliated with OMG and is not certified or endorsed by it.
 Modelith is based on the SysML v2 and KerML specifications but does not claim conformance to them ([Supported syntax](/en/sysml/support)).
 
 ## Contributing

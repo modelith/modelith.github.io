@@ -118,6 +118,6 @@ npx modelith-cli@next export <folder> --format drawio --file shop.sysml --view s
 | `--file`, `--view` | A built-in diagram of a file. `--view` is `all`, `structure` (block definition), `trace` (traceability), `control` (control loop) or `behavior` |
 | `--scale` | The scale of a PNG (`1`, `2` or `3`) |
 
-PNG files look the same as on screen, use the bundled font, and have a white background.
+PNG files look the same as on screen, use the bundled Japanese font, and have a white background.
 
 Details of each tool are in the modelith repository, in [The MCP server](https://github.com/modelith/modelith/blob/dev/docs/reference/mcp.md) (in Japanese).

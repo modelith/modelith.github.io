@@ -37,7 +37,7 @@ view Overview : GeneralView {
 }
 ```
 
-`expose` means "show this element in the diagram". The layout at the time of creation is carried over.
+`expose` means "show this element in the diagram". Names with spaces or non-English characters are put in quotes (`'…'`). The layout at the time of creation is carried over.
 
 ![The new diagram is open, and a view has been added to the text](/images/next/created-diagram.jpg)
 
