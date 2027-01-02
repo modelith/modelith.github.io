@@ -7,6 +7,9 @@
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
     "docs:preview": "vitepress preview docs",
+    "translations:check": "node scripts/check-translations.mjs",
+    "translations:record": "node scripts/check-translations.mjs record",
+    "test": "node --test scripts/check-translations.test.mjs",
     "screenshots": "node scripts/screenshots.mjs"
   },
   "devDependencies": {

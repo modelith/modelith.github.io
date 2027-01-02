@@ -6,53 +6,23 @@ import { useData, withBase } from "vitepress";
 import ThemeImage from "./ThemeImage.vue";
 import SponsorCard from "./SponsorCard.vue";
 import StoryStage from "./StoryStage.vue";
+import { homeText } from "./home-text";
+import { useLocale } from "./locale";
 
-const { frontmatter } = useData();
+const { frontmatter, theme } = useData();
+const { isEn, prefix } = useLocale();
+/** このページの言語の文章。 */
+const t = computed(() => (isEn.value ? homeText.en : homeText.ja));
 /** このマニュアルが合わせている安定版の版（例：0.1.0）。 */
 const version = computed(() => String(frontmatter.value.version ?? ""));
 
 const APP = "https://modelith.github.io/modelith/";
 const PREVIEW = "https://modelith.github.io/modelith/preview/";
-const REPO = "https://github.com/modelith/modelith";
-
-/** スクロールで進む章。step は StoryStage の場面（1 から）。 */
-const chapters = [
-  {
-    step: 1,
-    kicker: "図で描く",
-    title: "描けば、テキストに書かれる",
-    text: "白紙から、パレットで要求や部品を置き、線を引くだけでモデルを作れます。図で足したものは、そのまま SysML v2 のテキストに書き足されます。書き方を知らなくても始められます。",
-    link: "/guide/getting-started",
-    linkText: "はじめての図",
-  },
-  {
-    step: 2,
-    kicker: "テキストで書く",
-    title: "書けば、図に描かれる",
-    text: "書き方を知っていれば、テキストを打つだけで図が描かれます。図から作っても、テキストから作っても、同じモデル・同じファイルです。モデルはただのテキストなので、Git で差分を追えます。",
-    link: "/guide/text-and-diagram",
-    linkText: "テキストで書く・行き来する",
-  },
-  {
-    step: 3,
-    kicker: "要求の抜けに気づける",
-    title: "抜けに気づいて、その場で直す",
-    text: "要求から設計・検証までのつながりをたどり、導出・充足・検証の抜けを知らせます。何が足りないかと直し方を示し、図のまま関係を追加できます。",
-    link: "/diagrams/traceability",
-    linkText: "トレーサビリティ",
-  },
-  {
-    step: 4,
-    kicker: "目的に合わせた図",
-    title: "同じモデルを、いくつもの図で",
-    text: "ブロック定義図・内部ブロック図・トレーサビリティなど、同じモデルを見たい切り口で表示できます。どの図にも、同じ部品と要求が出てきます。",
-    link: "/diagrams/",
-    linkText: "図の種類と開き方",
-  },
-];
+/** 開発中の次の版（例：0.3）。 */
+const next = computed(() => String(theme.value.manualVersions?.next ?? ""));
 
 /** 場面の数（章の数）。 */
-const BEATS = chapters.length;
+const BEATS = homeText.ja.chapters.length;
 /** スクロールで進む位置（0〜BEATS。画面の高さ 1 つ分スクロールすると 1 進む）。 */
 const p = ref(0);
 /** スクロールで動かすか（広い画面で、視差効果を減らす設定でないとき）。それ以外は、章と終わった場面を縦に並べる。 */
@@ -156,44 +126,6 @@ onMounted(() => {
 
 onBeforeUnmount(() => cleanup.forEach((f) => f()));
 
-/** 図の種類の一覧。 */
-const diagrams = [
-  { name: "トレーサビリティ", text: "要求から設計・検証までのつながり", link: "/diagrams/traceability", image: "/images/diagram-traceability.jpg" },
-  { name: "ブロック定義図", text: "部品の定義と、その間の関係", link: "/diagrams/block-definition", image: "/images/diagram-block-definition.jpg" },
-  { name: "内部ブロック図", text: "部品の中のつながりと流れ", link: "/diagrams/internal-block", image: "/images/diagram-internal-block.jpg" },
-  { name: "シーケンス図", text: "やり取りの順序", link: "/diagrams/sequence", image: "/images/diagram-sequence.jpg" },
-  { name: "アクティビティ図", text: "動作の流れ", link: "/diagrams/activity", image: "/images/diagram-activity.jpg" },
-  { name: "状態遷移図", text: "状態と、その移り変わり", link: "/diagrams/state-machine", image: "/images/diagram-state-machine.jpg" },
-];
-
-/** 小さく並べる、そのほかの特長（icon は SVG の path）。 */
-const extras = [
-  {
-    title: "モデルは手元から出ない",
-    text: "インストールもアカウントも不要です。モデルを外部に送信せず、アクセス解析も使いません。",
-    link: "/guide/what-is-modelith",
-    icon: "M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z M9 12l2 2 4-4",
-  },
-  {
-    title: "チームの決まりを確かめる",
-    text: "チェックルールのプラグインで、チームの決まりに合わない要素を問題一覧に示します。",
-    link: "/guide/plugins",
-    icon: "M9 5h10 M9 12h10 M9 19h10 M4 5l1 1 2-2 M4 12l1 1 2-2 M4 19l1 1 2-2",
-  },
-  {
-    title: "他のツールに持ち出す",
-    text: "表示中の図を、SVG 画像や draw.io のファイルとしてエクスポートできます。",
-    link: "/diagrams/editing#エクスポートする",
-    icon: "M12 4v11 M7 10l5 5 5-5 M5 20h14",
-  },
-  {
-    title: "オープンソース",
-    text: "ソースコードを GitHub で公開しています。不具合のご報告やご要望も GitHub で受け付けています。",
-    link: REPO,
-    icon: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M14 4l-4 16",
-  },
-];
-
 /**
  * サイトの中のパスなら base を付け、外のリンクはそのまま返す。
  *
@@ -211,20 +143,20 @@ const href = (link: string): string => (link.startsWith("http") ? link : withBas
     <section class="hero">
       <p class="eyebrow">
         <span class="dot" aria-hidden="true"></span>
-        オープンソースの SysML v2 モデリングエディタ<span v-if="version" class="sep">·</span><span v-if="version" class="ver">{{ version }}</span>
+        {{ t.eyebrow }}<span v-if="version" class="sep">·</span><span v-if="version" class="ver">{{ version }}</span>
       </p>
-      <h1>書いても、描いても、<br /><span class="grad">同じモデル</span></h1>
-      <p class="lead">図だけでも、テキストだけでも、両方を行き来しても、同じ SysML v2 のモデルを作れます。ブラウザを開くだけで使えます。</p>
+      <h1>{{ t.heading[0] }}<br /><span class="grad">{{ t.heading[1] }}</span></h1>
+      <p class="lead">{{ t.lead }}</p>
       <div class="actions">
-        <a class="btn primary" :href="APP" target="_blank" rel="noreferrer">ブラウザで試す</a>
-        <a class="btn" :href="href('/guide/getting-started')">はじめる</a>
+        <a class="btn primary" :href="APP" target="_blank" rel="noreferrer">{{ t.tryIt }}</a>
+        <a class="btn" :href="href(prefix + '/guide/getting-started')">{{ t.start }}</a>
       </div>
-      <p class="note">インストール不要・アカウント不要・無料</p>
+      <p class="note">{{ t.note }}</p>
     </section>
 
     <div class="shot window">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <ThemeImage light="/images/overview.jpg" dark="/images/overview-dark.jpg" alt="Modelith の画面。左にモデルのツリー、中央にロボット掃除機のブロック定義図、右に SysML v2 のテキスト" />
+      <ThemeImage light="/images/overview.jpg" dark="/images/overview-dark.jpg" :alt="t.overviewAlt" />
     </div>
 
     <section ref="storyEl" class="story" :class="{ scrub }" :style="{ '--beats': BEATS }">
@@ -232,10 +164,10 @@ const href = (link: string): string => (link.startsWith("http") ? link : withBas
       <div v-if="scrub" class="pin">
         <div class="pin-copy">
           <ol class="dots" aria-hidden="true">
-            <li v-for="c in chapters" :key="c.step" :class="{ on: p >= c.step - 1 - 0.05 && (p < c.step - 0.05 || c.step === BEATS) }"></li>
+            <li v-for="c in t.chapters" :key="c.step" :class="{ on: p >= c.step - 1 - 0.05 && (p < c.step - 0.05 || c.step === BEATS) }"></li>
           </ol>
           <div class="pin-chapters">
-            <div v-for="c in chapters" :key="c.step" class="pin-chapter" :style="chapterStyle(c.step)">
+            <div v-for="c in t.chapters" :key="c.step" class="pin-chapter" :style="chapterStyle(c.step)">
               <p class="kicker">{{ c.kicker }}</p>
               <h2>{{ c.title }}</h2>
               <p>{{ c.text }}</p>
@@ -249,7 +181,7 @@ const href = (link: string): string => (link.startsWith("http") ? link : withBas
       </div>
       <!-- 狭い画面・視差効果を減らす設定・JavaScript が無いとき：章と終わった場面を縦に並べる -->
       <div v-else class="list">
-        <div v-for="c in chapters" :key="c.step" class="list-chapter">
+        <div v-for="c in t.chapters" :key="c.step" class="list-chapter">
           <div>
             <p class="kicker">{{ c.kicker }}</p>
             <h2>{{ c.title }}</h2>
@@ -263,23 +195,23 @@ const href = (link: string): string => (link.startsWith("http") ? link : withBas
 
     <section class="diagrams">
       <div class="head">
-        <h2>図の種類</h2>
-        <p>よく使う図を、同じモデルからいつでも開けます。</p>
+        <h2>{{ t.diagramsTitle }}</h2>
+        <p>{{ t.diagramsText }}</p>
       </div>
       <div class="grid">
-        <a v-for="(d, i) in diagrams" :key="d.name" class="card reveal" :style="{ '--d': i % 3 }" :href="href(d.link)">
-          <div class="thumb"><img :src="withBase(d.image)" :alt="d.name + 'の画面'" loading="lazy" /></div>
+        <a v-for="(d, i) in t.diagrams" :key="d.name" class="card reveal" :style="{ '--d': i % 3 }" :href="href(d.link)">
+          <div class="thumb"><img :src="withBase(d.image)" :alt="t.diagramAlt(d.name)" loading="lazy" /></div>
           <div class="body">
             <h3>{{ d.name }}</h3>
             <p>{{ d.text }}</p>
           </div>
         </a>
       </div>
-      <p class="all"><a :href="href('/diagrams/')">図の種類と開き方 <span aria-hidden="true">→</span></a></p>
+      <p class="all"><a :href="href(prefix + '/diagrams/')">{{ t.allDiagrams }} <span aria-hidden="true">→</span></a></p>
     </section>
 
     <section class="extras">
-      <a v-for="(e, i) in extras" :key="e.title" class="extra reveal" :style="{ '--d': i }" :href="href(e.link)">
+      <a v-for="(e, i) in t.extras" :key="e.title" class="extra reveal" :style="{ '--d': i }" :href="href(e.link)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="e.icon" /></svg>
         <h3>{{ e.title }}</h3>
         <p>{{ e.text }}</p>
@@ -287,21 +219,21 @@ const href = (link: string): string => (link.startsWith("http") ? link : withBas
     </section>
 
     <section class="cta">
-      <h2>ブラウザを開くだけで、始められます</h2>
-      <p>いまの正式版は <strong>0.2.0</strong> です。操作方法や保存形式は予告なく変わることがあるので、大切なモデルはこまめに手元のファイルとして保存してください。</p>
+      <h2>{{ t.ctaTitle }}</h2>
+      <p>{{ t.ctaBefore }}<strong>{{ version }}</strong>{{ t.ctaAfter }}</p>
       <div class="actions">
-        <a class="btn primary" :href="APP" target="_blank" rel="noreferrer">ブラウザで試す</a>
-        <a class="btn" :href="PREVIEW" target="_blank" rel="noreferrer">プレビュー版を試す</a>
+        <a class="btn primary" :href="APP" target="_blank" rel="noreferrer">{{ t.tryIt }}</a>
+        <a class="btn" :href="PREVIEW" target="_blank" rel="noreferrer">{{ t.tryPreview }}</a>
       </div>
       <p class="small">
-        プレビュー版では、開発中の次の版（0.2）の新しい機能を試せます。不具合のご報告やご要望は
-        <a href="https://github.com/modelith/modelith/issues/new/choose" target="_blank" rel="noreferrer">GitHub Issues</a> にお寄せください。
+        {{ t.preview(next) }}
+        <a href="https://github.com/modelith/modelith/issues/new/choose" target="_blank" rel="noreferrer">GitHub Issues</a>{{ t.previewAfter }}
       </p>
     </section>
 
     <section class="sponsor">
-      <h2>Modelith を支援する</h2>
-      <p>Modelith は、オープンソースで開発しています。開発を続けるための支援を、GitHub Sponsors で受け付けています（<a :href="href('/sponsor')">くわしく</a>）。</p>
+      <h2>{{ t.sponsorTitle }}</h2>
+      <p>{{ t.sponsorBefore }}<a :href="href(prefix + '/sponsor')">{{ t.sponsorMore }}</a>{{ t.sponsorAfter }}</p>
       <SponsorCard />
     </section>
   </div>

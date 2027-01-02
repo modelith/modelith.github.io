@@ -1,10 +1,16 @@
 <!-- GitHub Sponsors のスポンサーカード（GitHub が用意する埋め込み）。幅の狭い画面でははみ出さないよう、幅を親に合わせる。 -->
 
+<script setup lang="ts">
+import { useLocale } from "./locale";
+
+const { isEn } = useLocale();
+</script>
+
 <template>
   <div class="sponsor-card">
     <iframe
       src="https://github.com/sponsors/modelith/card"
-      title="Modelith を GitHub Sponsors で支援する"
+      :title="isEn ? 'Support Modelith on GitHub Sponsors' : 'Modelith を GitHub Sponsors で支援する'"
       height="225"
       width="600"
       loading="lazy"
